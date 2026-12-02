@@ -1,0 +1,16 @@
+name: Build
+on: workflow_dispatch
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 9999
+    steps:
+    - name: checkout
+      uses: actions/checkout@v6
+    - name: build all
+      run: powershell .\scripts\build-all.ps1 -Arch all
+    - name: upload artifact
+      uses: actions/upload-artifact@v6
+      with:
+         name: artifact
+         path: ./
