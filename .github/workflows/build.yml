@@ -7,9 +7,9 @@ jobs:
     steps:
     - name: checkout
       uses: actions/checkout@v6
-    - name: build all
-      run: powershell .\scripts\build-all.ps1 -Arch all
-    - name: upload artifact
+    - name: build
+      run: powershell .\scripts\build-win7.ps1 -Arch x86 -Config Release
+    - name: upload
       uses: actions/upload-artifact@v6
       with:
          name: artifact
